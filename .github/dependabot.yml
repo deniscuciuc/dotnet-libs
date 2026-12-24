@@ -11,6 +11,20 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # License changes require a separate review (see CHANGELOG.md).
+      - dependency-name: "MassTransit*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "MediatR"
+        update-types: ["version-update:semver-major"]
+      # Quartz 4 changes the scheduler API. The OpenAPI generator requires 2.x.
+      - dependency-name: "Quartz*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.OpenApi"
+        update-types: ["version-update:semver-major"]
+      # Keep Extensions aligned with the .NET 10 host.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
     groups:
       microsoft-extensions:
         patterns: ["Microsoft.Extensions.*"]
@@ -18,6 +32,10 @@ updates:
         patterns: ["Microsoft.EntityFrameworkCore*", "Npgsql*", "EFCore.*"]
       opentelemetry:
         patterns: ["OpenTelemetry*", "prometheus-net*"]
+      sentry:
+        patterns: ["Sentry.*"]
+      quartz:
+        patterns: ["Quartz*"]
       serilog:
         patterns: ["Serilog*"]
       test-dependencies:

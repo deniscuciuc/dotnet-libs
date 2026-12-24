@@ -8,6 +8,16 @@ tags on `main` and consumers move their submodule pointer to adopt one.
 
 ## [Unreleased]
 
+### Security
+
+- Pin the transitive `Microsoft.Bcl.Cryptography` dependency to 10.0.16 across all three
+  modules for GHSA-jhxf-6qff-p2jg.
+
+### Changed
+
+- Update Microsoft.Extensions to 10.0.16, Dapper to 2.1.86, Polly to 8.8.0, both Sentry
+  packages to 6.11.1, Auth0.ManagementApi to 10.5.0 and AWSSDK.S3 to 4.0.104.7.
+
 ### Added
 
 - `CoreLibs.Startup`: `IHost.RunStartupTasksAsync()` runs the pre-startup hook and the ordered
