@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup Label="Transitive security pins">
+    <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.16" />
     <!-- GHSA-r5w3-c3gf-w53h affects YamlDotNet versions below 18.1.2. -->
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- GHSA-jhxf-6qff-p2jg, patched in 10.0.16. -->
